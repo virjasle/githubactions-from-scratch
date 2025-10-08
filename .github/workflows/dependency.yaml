@@ -1,0 +1,25 @@
+name: Workflow with multiple stages that go in order
+
+on: push
+
+jobs: 
+  job-on-buntu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: date
+        run: date
+      - run: pwd
+  job-on-windows: 
+    name: A job that runs on windows
+    runs-on: windows-latest
+    steps: 
+      - name: first step on windows job
+        run: date
+      - run: ls 
+  dependent-job-1:
+    needs: [job-on-ubuntu, job-on-windows]
+    runs-on: macos-latest
+    name: A job that urns on mac acfter first  two
+    steps:
+        run: pwd
+        run: ls
